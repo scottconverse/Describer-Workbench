@@ -26,11 +26,13 @@ def test_identity_corruption_and_cancellation(tmp_path):
         assert call()==expected and analysis.call_count==2
         source.write_bytes(b'changed media');call();assert analysis.call_count==3
         model.write_bytes(b'changed detector');call();assert analysis.call_count==4
+        before={p.name for p in root.glob('*.json')}
         decoder.write_bytes(b'changed decoder');call();assert analysis.call_count==5
+        # The entry this identity uses is the one the last call created; file times can tie under load.
+        latest=next(p for p in root.glob('*.json') if p.name not in before)
         cancelled=threading.Event();cancelled.set()
         with pytest.raises(InterruptedError):call(cancelled)
         assert analysis.call_count==5
-        latest=max(root.glob('*.json'),key=lambda p:p.stat().st_mtime_ns)
         with portalocker.Lock(str(latest.with_suffix('.lock')),timeout=0):
             timer=threading.Timer(.2,cancelled.set);cancelled.clear();timer.start()
             try:
