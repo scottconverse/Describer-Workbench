@@ -94,6 +94,7 @@ Put FFmpeg and FFprobe on PATH or in `bin/`. The website source is in `website/`
 - [Architecture](docs/ARCHITECTURE.md): components, sequences and data boundaries.
 - [Platform installation](docs/UNIX-INSTALL.md): Mac and Linux installs, credentials and removal.
 - [AI connections](docs/AI-CONNECTIONS.md): subscription, CLI and API setup.
+- [Project status](docs/PROJECT-STATUS.md): where the project stands and how to pick it up on a new machine.
 - [Developer guide](docs/DEVELOPER-GUIDE.md): Python, CLI, REST and MCP contracts.
 - Records: [0.7.0 acceptance](docs/V070-ACCEPTANCE.md), [stabilization plan](docs/STABILIZATION.md), [public audit](docs/PUBLIC-AUDIT.md), [parity](PARITY.md), [audit](AUDIT.md).
 
